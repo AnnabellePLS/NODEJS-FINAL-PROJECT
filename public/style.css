@@ -1,0 +1,110 @@
+/* 1. Global Reset & Body Styling */
+* {
+    box-sizing: border-box; /* Crucial: keeps padding inside the width */
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+    margin: 0;
+    color: #333;
+}
+
+/* 2. Main Card Container */
+.container {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin: 0 0 1.5rem 0;
+}
+
+/* 3. Input & Add Button Group (Stacked) */
+.input-group {
+    display: flex;
+    flex-direction: column; 
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #3498db;
+}
+
+/* 4. Button Base Styles */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* 5. Specific Button Colors */
+.btn-add {
+    background-color: #3498db;
+    color: white;
+    width: 100%;
+    font-size: 16px;
+}
+/* Edit button*/
+.btn-edit {
+    background-color: green;
+    color: #fff;
+}
+/*Delete button*/
+.btn-delete {
+    background-color: maroon;
+    color: #fff;
+}
+
+/* 6. List Item Styling */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Pushes text left, buttons right */
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+.actions {
+    display: flex;
+    gap: 5px; /* Space between Edit and Delete */
+}

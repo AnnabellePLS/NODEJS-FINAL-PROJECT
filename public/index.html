@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Item Manager</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- 1. The Container wraps EVERYTHING -->
+    <div class="container">
+        <h2>My Item Manager</h2>
+        
+        <div class="input-group">
+            <input type="text" id="itemName" placeholder="Enter item name">
+            <!-- 2. Added a class to the Add button -->
+            <button class="btn-add" onclick="addItem()">Add Item</button>
+        </div>
+     
+        <ul id="itemList"></ul>
+    </div>
+<script>
+    // 1. ADD Item
+    async function addItem() {
+        const nameInput = document.getElementById('itemName');
+        const name = nameInput.value;
+        if (!name) return;
+
+        await fetch('/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name })
+        });
+        
+        nameInput.value = ''; 
+        loadItems(); 
+    }
+
+    // 2. LOAD Items - Changed item.id to item._id
+    async function loadItems() {
+        const response = await fetch('/items');
+        const items = await response.json();
+        const list = document.getElementById('itemList');
+        
+        list.innerHTML = items.map(item => `
+            <li>
+                <span>${item.name}</span>
+                <div class="actions">
+                      <!-- Ensure you use item._id (with the underscore) -->
+                      <!-- Ensure you have single quotes around it: '${item._id}' -->
+                    <button class="btn-edit" onclick="editItem('${item._id}')">Edit</button>
+                    <button class="btn-delete" onclick="deleteItem('${item._id}')">Delete</button>
+                </div>
+            </li>
+        `).join('');
+    }
+
+    // 3. EDIT Item - Fixed the variable name to 'id'
+    async function editItem(id) {
+        const newName = prompt("Enter new name:");
+        if (!newName) return;
+
+        await fetch(`/edit/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: newName })
+        });
+        loadItems();
+    }
+
+    // 4. DELETE Item - Fixed the variable name to 'id'
+    async function deleteItem(id) {
+        if (!confirm("Delete this item?")) return;
+        
+        await fetch(`/delete/${id}`, { method: 'DELETE' });
+        loadItems();
+    }
+
+    loadItems();
+</script>
+    
+</body>
+</html>
